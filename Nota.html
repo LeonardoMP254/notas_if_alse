@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>notas</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: aliceblue;}
+        .box { background: white; padding: 20px; border-radius: 8px; display: inline-block; margin-top: 50px;}
+    </style>
+</head>
+<body>
+    <div class="box">
+    <h2> Classificador de Desempenho</h2>
+    <input type="number" id="nota" placeholder="Digite a nota (0-10)">
+    <button onclick="analise()">Analise</button>
+    <p id="feedback"></p>
+    </div>
+
+    <script>
+        function analise(){
+            // Pegamos o valor da nota
+            let nota = Number(document.getElementById('nota').value);
+            let result = document.getElementById('feedback');
+
+            // 1ª Tentativa: É uma  nota excelente
+            if (nota >= 9) {
+                result.innerHTML = "Desempenho: excelente!";
+                result.style.color = "blue";
+            }
+            
+            else if (nota >= 7) {
+                result.innerHTML = "Desempenho: Bom!";
+                result.style.color = "green";
+            } else if (nota >= 5) {
+                result.innerHTML = "Desempenho: regular";
+                result.style.color = "orange";
+            } else {
+                result.innerHTML = "Desempenho: Horrivel!!";
+                result.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
